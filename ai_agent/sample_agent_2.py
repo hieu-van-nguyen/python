@@ -1,9 +1,10 @@
 from google import genai
 from google.genai import types
 
-from config import API_KEY
-client = genai.Client(api_key=API_KEY)
-MODEL_ID = "gemini-3-flash-preview" # High-speed, agentic model
+from config import API_KEY_1, MODEL_ID_1
+# Preview models are only served on v1beta; the SDK defaults to v1
+client = genai.Client(api_key=API_KEY_1, http_options={"api_version": "v1beta"})
+MODEL_ID = MODEL_ID_1 # High-speed, agentic model
 
 # 2. Define a Tool (The function the agent can use)
 def add_numbers(a: float, b: float) -> float:
